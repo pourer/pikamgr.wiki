@@ -1,14 +1,15 @@
 # pikamgr是什么
-pikamgr是类redis存储系统—[Qihoo360-pika](https://github.com/Qihoo360/pika)的集群管理平台，平台以在日常运维过程中遇到的pika集群管理问题为原始需求，并对lvs+haproxy的代理方案提供支持
+pikamgr是类redis存储系统—[Qihoo360-pika](https://github.com/Qihoo360/pika)的集群管理平台，基于[codis3.2.2](https://github.com/CodisLabs/codis/tree/3.2.2)开发
 
 # 为什么要有pikamgr
 相信接触过redis的同学都对[codis](https://github.com/CodisLabs/codis)很熟悉，redis的集群方案之一就是用codis作为proxy。很多使用pika的同学也都正在或已经采用codis+pika的组合方式，来提高pika集群的可扩展性，但是pika毕竟跟redis还是有很多不同的地方，比如存储方式、线程模型、info信息、事务块命令等，正因为如此，在使用codis+pika组合方案时，总是有很多别扭的地方。
 
 另外，在本人对codis+pika组合方案进行压测的时候，总有2%-3%的请求时延在40-50ms以上，并且无论对codis-proxy、pika的配置如何优化、或者增加codis-proxy节点，都依旧存在这个问题。毕竟pika和redis的数据存储方式不同，pika的数据存储在磁盘，存取效率要比redis差一些，再加上一些大K/V的影响、codis-proxy环节的性能消耗，最终导致某些问题无法避免。
 
-还有最重要的两点原因最终催生了pikamgr的出现：
+还有最重要的三点原因最终催生了pikamgr的出现：
 1. 上面提到的2%-3%的请求时延问题，由于需求场景的原因，无法达到我们的标准
 2. pika的数据存储在磁盘，底层基于rocksdb，会对数据进行压缩处理，根据官方提供的数据：单个pika实例最多可以存储200G数据（压缩后），这些数据如果使用redis存储则需要大约800-1000G的内存，对于我们的需求场景单个pika实例的数据容量已经完全满足，我们只需要做好pika集群的性能和高可用保障即可
+3. pika官方因为一些原因以及用户各异的使用场景没有提供统一的pika集群搭建方案，我也想把在自身使用场景下的线上pika集群方案做分享，希望能帮助使用pika作为上线K/V存储方案的同学们消除一些困惑
 
 综上，基于Codis3.2.2-Dashboard 和 Codis3.2.2-FE开发了pikamgr，在保证pika集群性能的前提下，提供了对pika集群的便捷管理及高可用方案的支持
 
