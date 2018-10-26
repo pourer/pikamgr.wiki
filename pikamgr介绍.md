@@ -2,7 +2,7 @@
 pikamgr是类redis存储系统—[Qihoo360-pika](https://github.com/Qihoo360/pika)的集群管理平台，平台以在日常运维过程中遇到的pika集群管理问题为原始需求，并对lvs+haproxy的代理方案提供支持
 
 # 为什么要有pikamgr
-相信接触过redis的同学都对[codis](https://github.com/CodisLabs/codis)很熟悉，很多的redis集群方案都是用codis作为proxy。很多使用pika的同学也都正在或已经采用codis+pika的组合方式，来提高pika集群的可扩展性，但是pika毕竟跟redis还是有很多不同的地方，比如存储方式、线程模型、info信息、事务块命令等，正因为如此，在使用codis+pika组合方案时，总是有很多别扭的地方。
+相信接触过redis的同学都对[codis](https://github.com/CodisLabs/codis)很熟悉，redis的集群方案之一就是用codis作为proxy。很多使用pika的同学也都正在或已经采用codis+pika的组合方式，来提高pika集群的可扩展性，但是pika毕竟跟redis还是有很多不同的地方，比如存储方式、线程模型、info信息、事务块命令等，正因为如此，在使用codis+pika组合方案时，总是有很多别扭的地方。
 
 另外，在本人对codis+pika组合方案进行压测的时候，总有2%-3%的请求时延在40-50ms以上，并且无论对codis-proxy、pika的配置如何优化、或者增加codis-proxy节点，都依旧存在这个问题。毕竟pika和redis的数据存储方式不同，pika的数据存储在磁盘，存取效率要比redis差一些，再加上一些大K/V的影响、codis-proxy环节的性能消耗，最终导致某些问题无法避免。
 
