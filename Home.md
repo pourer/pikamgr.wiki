@@ -1,5 +1,5 @@
 # 概况
-* [pikamgr介绍](http://www.baidu.com)
+* [pikamgr介绍](https://github.com/pourer/pikamgr/wiki/pikamgr%E4%BB%8B%E7%BB%8D)
 * FAQ
 * 更新日志
 
