@@ -1,5 +1,5 @@
 # pikamgr是什么
-pikamgr是类redis存储系统—[Qihoo360/pika](https://github.com/Qihoo360/pika)的集群管理平台，基于[CodisLabs/codis3.2.2](https://github.com/CodisLabs/codis/tree/3.2.2)开发
+pikamgr是类redis存储系统—[Qihoo360/pika](https://github.com/Qihoo360/pika)的集群管理平台，基于[CodisLabs/codis3.2.2-dashboard 和codis3.2.2-fe](https://github.com/CodisLabs/codis/tree/3.2.2)开发
 
 # 为什么要有pikamgr
 相信接触过redis的同学都对[codis](https://github.com/CodisLabs/codis)很熟悉，redis的集群方案之一就是用codis作为proxy。很多使用pika的同学也都正在或已经采用codis+pika的组合方式，来提高pika集群的可扩展性，但是pika毕竟跟redis还是有很多不同的地方，比如存储方式、线程模型、info信息、事务块命令等，正因为如此，在使用codis+pika组合方案时，总是有很多别扭的地方。
