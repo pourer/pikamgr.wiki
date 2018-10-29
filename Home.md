@@ -5,10 +5,7 @@
 
 # 使用部署
 * [安装](https://github.com/pourer/pikamgr/wiki/安装)
-* pika-dashboard
-* pika-fe
-* haproxy
-* lvs+keepalived
+* 部署
 * 平台操作
 
 # 整体架构
