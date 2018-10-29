@@ -4,7 +4,7 @@
 * 更新日志
 
 # 整体架构
-![](https://github.com/pourer/pikamgr/blob/master/doc/系统架构图.jpg)
+![](https://github.com/pourer/pikamgr/blob/master/doc/系统架构图.png)
 
 # 安装部署使用
 * [安装](https://github.com/pourer/pikamgr/wiki/安装)
