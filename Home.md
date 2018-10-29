@@ -3,9 +3,11 @@
 * FAQ
 * 更新日志
 
+# 整体架构
+
 # 使用部署
 * [安装](https://github.com/pourer/pikamgr/wiki/安装)
 * 部署
 * 平台操作
 
-# 整体架构
+
