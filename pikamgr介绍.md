@@ -19,5 +19,5 @@ pikamgr是类redis存储系统—[Qihoo360/pika](https://github.com/Qihoo360/pik
 2. codis-fe的前端assets中的文件index.html、dashboard-fe.js为支持相关功能做了部分修改
 3. 对pika info信息格式的支持，可以以原生的info信息格式进行展示，并且显示正常的Memory、DBSize、Keys信息
 4. 对lvs+haproxy代理集群的管理
-5. 对相关配置模板文件的管理（注：目前平台没有支持模板文件的CUD操作，只支持查看）
+5. 对相关配置模板文件的管理（注：目前平台还没有支持模板文件的CUD操作，只支持查看）
 6. 在不影响代码功能、代码整洁度的前提下，尽可能使用golang基础库中的package
