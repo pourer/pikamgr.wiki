@@ -1,0 +1,1 @@
+![](https://github.com/pourer/pikamgr/blob/master/doc/系统架构图.jpg)
