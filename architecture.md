@@ -9,7 +9,7 @@
 * pika是360开源的类redis存储系统，暂不支持select命令，因此如果需要对多种类型的数据(多种类型数据之间key存在冲突可能)进行隔离，可以分为不同的`pika组`，每个pika组负责一类数据，pika组内的pika实例可根据自身需求搭建一主、一主一从、一主多从
   > 从目前官方提供的单个pika实例的容量上限来看，一类数据使用单个pika-master即满足绝大多数场景，而且运维复杂度相对较低，只需要做好高可用即可
 
-* redis-sentinel负责管理所有pika组内的pika实例之间的master-slave状态，由于redis-sentinel集群需要协商状态，因此建议至少部署三个实例，并且最好是单数个实例
+* redis-sentinel负责管理`所有pika组内的pika实例`之间的master-slave状态，由于redis-sentinel集群需要协商状态，因此建议至少部署三个实例，并且最好是单数个实例
   > 当pika组内的master-slave实例出现问题时，会执行配置的notify.sh脚本进行异常通知(redis-sentinel相关命令以及监控的各种pika实例的状态请参考：[https://redis.io/topics/sentinel](https://redis.io/topics/sentinel))
 
   > 当redis-sentinel集群协商一致确认pika组内的master实例出现问题时，则会自动从slave的pika实例中选取一个作为new-master，若old-master在之后恢复正常，则以new-slave的角色进入pika组
