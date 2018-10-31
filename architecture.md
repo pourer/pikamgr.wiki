@@ -18,6 +18,8 @@
   > confd会根据模板文件以及存储在coordination(etcd/zookeeper)的`/cache-manager/gslb`路径中对应pika集群的/haproxy路径下的数据(主要包括：pika组的代理读端口、代理写端口，master-slave的IP:Port等信息)，动态生成最新的haproxy.cfg
 
 * lvs为haproxy集群做负载均衡，可同时部署多个lvs+keepalived点，并且分配多个VIP，多个lvs+keepalived点之间互为主备，充分利用服务器资源
-  > confd会根据模板文件以及存储在coordination(etcd/zookeeper)的`/cache-manager/gslb`路径中对应pika集群的/lvs路径下的数据(主要包括：haproxy的IP、端口等信息)，动态生成最新的keepalived.conf
+  > confd会根据模板文件以及存储在coordination(etcd/zookeeper)的`/cache-manager/gslb`路径中对应pika集群的/lvs路径下的数据(主要包括：haproxy的IP、代理端口等信息)，动态生成最新的keepalived.conf
 
   > lvs使用DR模式，DR模式只会替换网络包的MAC地址，网络包返回时由haproxy直接返回给client端无需再通过lvs转发，因此效率非常高，由于只是替换了网络包MAC地址，因此需要lvs和haproxy在同一个局域网内(基本上lvs和haproxy都会部署在同一个局域网下)，同时为了避免无谓的配置复杂度，请避免lvs和haproxy部署在同一个服务器内
+
+* 业务服务可以使用VIP:Port的方式或者域名的方式(local dns)对pika集群进行访问
