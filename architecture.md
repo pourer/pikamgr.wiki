@@ -6,13 +6,13 @@
 
 * 单个`pika-fe`实例可以同时管理多个`pika集群`，前提是pika-fe跟所有`pika集群`的pika-dashboard之间的网络是互通的
 
-* redis-sentinel负责管理所有pika组内的pika实例之间的master-slave状态，由于redis-sentinel集群需要协商状态，因此建议至少部署三个实例，最好是单数个实例
+* pika是360开源的类redis存储系统，暂不支持select命令，因此如果需要对多种类型的数据(多种类型数据之间key存在冲突可能)进行隔离，可以分为不同的`pika组`，每个pika组负责一类数据，pika组内的pika实例可根据自身需求搭建一主、一主一从、一主多从
+  > 从目前官方提供的单个pika实例的容量上限来看，一类数据使用单个pika-master即满足绝大多数场景，而且运维复杂度相对较低，只需要做好高可用即可
+
+* redis-sentinel负责管理所有pika组内的pika实例之间的master-slave状态，由于redis-sentinel集群需要协商状态，因此建议至少部署三个实例，并且最好是单数个实例
   > 当pika组内的master-slave实例出现问题时，会执行配置的notify.sh脚本进行异常通知(redis-sentinel相关命令以及监控的各种pika实例的状态请参考：[https://redis.io/topics/sentinel](https://redis.io/topics/sentinel))
 
   > 当redis-sentinel集群协商一致确认pika组内的master实例出现问题时，则会自动从slave的pika实例中选取一个作为new-master，若old-master在之后恢复正常，则以new-slave的角色进入pika组
-
-* pika是360开源的类redis存储系统，暂不支持select命令，因此如果需要对多种类型的数据(多种类型数据之间key存在冲突可能)进行隔离，可以分为不同的`pika组`，每个pika组负责一类数据，pika组内的pika实例可根据自身需求搭建一主、一主一从、一主多从
-  > 从目前官方提供的单个pika实例的容量上限来看，一类数据使用单个pika-master即满足绝大多数场景，而且运维复杂度相对较低，只需要做好高可用即可
 
 * haproxy作为pika集群的代理服务，可部署多个haproxy点
   > confd会根据模板文件以及存储在coordination(etcd/zookeeper)的`/cache-manager/gslb`路径中对应pika集群的/haproxy路径下的数据(主要包括：pika组的代理读端口、代理写端口，master-slave的IP:Port等信息)，动态生成最新的haproxy.cfg
